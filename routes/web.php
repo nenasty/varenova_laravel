@@ -12,7 +12,7 @@ Route::get('/signin', [AuthController::class, 'create'])->name('signin');
 
 Route::post('/signin', [AuthController::class, 'registration']);
 
-Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
+Route::resource('articles', ArticleController::class);
 
 Route::get('/about', function () {
     return view('about');
