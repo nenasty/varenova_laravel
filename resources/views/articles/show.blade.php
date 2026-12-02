@@ -20,14 +20,15 @@
                 <div class="article-card">
                     <p>{{ $comment->content }}</p>
 
-                    @auth
+
+                    @can('manage-comments')
                         <div class="article-actions">
                             <a href="{{ route('comments.edit', $comment) }}">
                                 Редактировать
                             </a>
 
                             <form action="{{ route('comments.destroy', $comment) }}"
-                                  method="POST">
+                                method="POST">
                                 @csrf
                                 @method('DELETE')
 
@@ -36,7 +37,7 @@
                                 </button>
                             </form>
                         </div>
-                    @endauth
+                    @endcan
                 </div>
             @empty
                 <p>Пока нет комментариев.</p>

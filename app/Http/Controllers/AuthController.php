@@ -23,7 +23,13 @@ class AuthController extends Controller
             'password' => 'required|string|min:8',
         ]);
 
-        User::create($data);
+        $user = User::create($data);
+
+        $user->role()->associate(
+            \App\Models\Role::where('name', 'reader')->firstOrFail()
+        );
+
+        $user->save();
 
         return redirect()->route('login');
     }

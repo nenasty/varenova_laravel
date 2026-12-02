@@ -16,6 +16,12 @@
             <a href="{{ route('articles.index') }}">Статьи</a>
             <a href="{{ route('about') }}">О нас</a>
             <a href="{{ route('contacts') }}">Контакты</a>
+
+            @can('create', App\Models\Article::class)
+                <a href="{{ route('articles.create') }}" class="nav-create">
+                    + Создать новость
+                </a>
+            @endcan
         </div>
 
         <div class="nav-auth">

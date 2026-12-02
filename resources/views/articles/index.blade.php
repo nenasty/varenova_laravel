@@ -7,11 +7,11 @@
     <section class="articles-page">
         <h1>Статьи</h1>
 
-        @auth
+        @can('create', App\Models\Article::class)
             <a href="{{ route('articles.create') }}" class="article-button">
                 Создать статью
             </a>
-        @endauth
+        @endcan
 
         <div class="articles-list">
             @foreach ($articles as $article)
@@ -27,16 +27,19 @@
                             Читать
                         </a>
 
-                        @auth
+
+                        @can('update', $article)
                             <a href="{{ route('articles.edit', [
                                 'article' => $article,
                                 'page' => $articles->currentPage()
                             ]) }}">
                                 Редактировать
                             </a>
+                        @endcan
 
+                        @can('delete', $article)
                             <form action="{{ route('articles.destroy', $article) }}"
-                                  method="POST">
+                                method="POST">
                                 @csrf
                                 @method('DELETE')
 
@@ -44,7 +47,7 @@
                                     Удалить
                                 </button>
                             </form>
-                        @endauth
+                        @endcan
                     </div>
                 </article>
             @endforeach

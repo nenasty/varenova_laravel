@@ -481,3 +481,20 @@ nav a {
 .logout-button:hover {
     background: #185a80;
 }
+/* Кнопка создания новости в меню */
+
+nav a.nav-create {
+    padding: 8px 14px;
+    color: #1f6f9c;
+    background: #eaf4fb;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+nav a.nav-create:hover {
+    color: #174e70;
+    background: #ffffff;
+    border: none;
+}
