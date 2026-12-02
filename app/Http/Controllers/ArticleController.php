@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\NewArticleMail;
+use App\Models\User;
+use Illuminate\Support\Facades\Mail;
 use App\Models\Article;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -31,7 +34,15 @@ class ArticleController extends Controller
             'content' => 'required|string',
         ]);
 
-        Article::create($data);
+        $article = Article::create($data);
+
+        $moderator = User::whereHas('role', function ($query) {
+            $query->where('name', 'moderator');
+        })->first();
+
+        if ($moderator) {
+            Mail::to($moderator->email)->send(new NewArticleMail($article));
+        }
 
         return redirect()->route('articles.index');
     }
