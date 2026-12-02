@@ -21,7 +21,8 @@
                     <p>{{ $comment->content }}</p>
 
 
-                    @can('manage-comments')
+
+                    @can('manage-comments', $comment)
                         <div class="article-actions">
                             <a href="{{ route('comments.edit', $comment) }}">
                                 Редактировать
@@ -38,6 +39,7 @@
                             </form>
                         </div>
                     @endcan
+
                 </div>
             @empty
                 <p>Пока нет комментариев.</p>

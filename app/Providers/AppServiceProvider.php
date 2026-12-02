@@ -27,11 +27,17 @@ class AppServiceProvider extends ServiceProvider
                 return true;
             }
 
-        Gate::define('manage-comments', function (User $user) {
+
+        Gate::define('manage-comments', function (User $user, \App\Models\Comment $comment) {
+            if ($comment->user_id === $user->id) {
+                return true;
+            }
+
             return \Illuminate\Auth\Access\Response::deny(
-                'Редактировать и удалять комментарии может только модератор.'
+                'Редактировать и удалять можно только свои комментарии.'
             );
         });
+
 
             return null;
         });

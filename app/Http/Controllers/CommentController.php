@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 class CommentController extends Controller
 {
 
+
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -16,10 +17,13 @@ class CommentController extends Controller
             'content' => 'required|string',
         ]);
 
+        $data['user_id'] = $request->user()->id;
+
         $comment = Comment::create($data);
 
         return redirect()->route('articles.show', $comment->article_id);
     }
+
 
 
     public function show(Comment $comment)
@@ -31,14 +35,14 @@ class CommentController extends Controller
 
     public function edit(Comment $comment)
     {
-        Gate::authorize('manage-comments');
+        Gate::authorize('manage-comments', $comment);
 
         return view('comments.edit', compact('comment'));
     }
 
     public function update(Request $request, Comment $comment)
     {
-        Gate::authorize('manage-comments');
+        Gate::authorize('manage-comments', $comment);
 
         $data = $request->validate([
             'content' => 'required|string',
@@ -51,7 +55,7 @@ class CommentController extends Controller
 
     public function destroy(Comment $comment)
     {
-        Gate::authorize('manage-comments');
+        Gate::authorize('manage-comments', $comment);
 
         $articleId = $comment->article_id;
 
