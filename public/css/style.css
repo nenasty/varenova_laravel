@@ -410,3 +410,26 @@ footer {
     outline-offset: 1px;
     border-color: #2479a5;
 }
+
+
+/* Комментарии под статьёй */
+
+.comments-title {
+    font-size: 24px;
+    color: #2479a5;
+    margin: 32px 0 18px;
+}
+
+.comments-back {
+    margin-top: 24px;
+}
+
+.comments-back a {
+    color: #287fb1;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.comments-back a:hover {
+    text-decoration: underline;
+}

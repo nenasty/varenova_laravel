@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MainController;
@@ -13,6 +14,9 @@ Route::get('/signin', [AuthController::class, 'create'])->name('signin');
 Route::post('/signin', [AuthController::class, 'registration']);
 
 Route::resource('articles', ArticleController::class);
+
+Route::resource('comments', CommentController::class)
+    ->except(['index', 'create']);
 
 Route::get('/about', function () {
     return view('about');
