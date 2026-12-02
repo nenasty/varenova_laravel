@@ -151,3 +151,171 @@ footer {
 .back-link:hover {
     text-decoration: underline;
 }
+
+/* Страница статей */
+
+.articles-page {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.articles-page h1 {
+    font-size: 32px;
+    color: #2479a5;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #b5dce9;
+}
+
+/* Список статей */
+
+.articles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Карточка статьи */
+
+.article-card {
+    display: block;
+    padding: 24px;
+    background: #f7fbfd;
+    border: 1px solid #dceaf0;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.article-card h2 {
+    display: block;
+    font-size: 22px;
+    line-height: 1.4;
+    color: #234b69;
+    margin: 0 0 12px;
+}
+
+.article-card p {
+    display: block;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #526979;
+    margin: 0;
+}
+
+.article-card:hover {
+    border-color: #a9d1e3;
+    box-shadow: 0 4px 12px rgba(35, 75, 105, 0.08);
+}
+
+/* Адаптация под мобильные устройства */
+
+@media (max-width: 600px) {
+    .article-card {
+        padding: 18px;
+    }
+
+    .article-card h2 {
+        font-size: 19px;
+    }
+
+    .article-card p {
+        font-size: 15px;
+    }
+}
+
+/* Страница регистрации */
+
+.registration-page {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.registration-page h1 {
+    font-size: 32px;
+    color: #2479a5;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #b5dce9;
+}
+
+/* Форма регистрации */
+
+.registration-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 28px;
+    background: #f7fbfd;
+    border: 1px solid #dceaf0;
+    border-radius: 8px;
+}
+
+.registration-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.registration-form label {
+    font-size: 16px;
+    font-weight: 600;
+    color: #234b69;
+}
+
+.registration-form input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 16px;
+    font-family: inherit;
+    color: #234b69;
+    background: #ffffff;
+    border: 1px solid #cbdde6;
+    border-radius: 6px;
+}
+
+.registration-form input:focus {
+    outline: 2px solid #91cce7;
+    outline-offset: 1px;
+    border-color: #2479a5;
+}
+
+/* Кнопка регистрации */
+
+.registration-button {
+    padding: 13px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    color: white;
+    background: #287fb1;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.registration-button:hover {
+    background: #1f6793;
+}
+
+/* Ошибки валидации */
+
+.registration-errors {
+    margin-top: 20px;
+    padding: 14px 20px;
+    color: #a62c2c;
+    background: #fff2f2;
+    border: 1px solid #e8baba;
+    border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+    .registration-page h1 {
+        font-size: 26px;
+    }
+
+    .registration-form {
+        padding: 18px;
+    }
+}

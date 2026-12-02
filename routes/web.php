@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MainController;
 use Illuminate\Support\Facades\Route;
@@ -10,6 +11,8 @@ Route::get('/gallery/{id}', [MainController::class, 'gallery'])->name('gallery')
 Route::get('/signin', [AuthController::class, 'create'])->name('signin');
 
 Route::post('/signin', [AuthController::class, 'registration']);
+
+Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
 
 Route::get('/about', function () {
     return view('about');

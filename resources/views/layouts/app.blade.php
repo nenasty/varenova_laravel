@@ -11,6 +11,8 @@
 <header>
     <nav>
         <a href="{{ route('home') }}">Главная</a>
+        <a href="{{ route('articles.index') }}">Статьи</a>
+        <a href="{{ route('signin') }}">Регистрация</a>
         <a href="{{ route('about') }}">О нас</a>
         <a href="{{ route('contacts') }}">Контакты</a>
     </nav>

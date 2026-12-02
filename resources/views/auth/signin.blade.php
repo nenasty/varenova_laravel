@@ -1,43 +1,45 @@
+@extends('layouts.app')
 
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Регистрация</title>
-</head>
-<body>
-    <h1>Регистрация пользователя</h1>
+@section('title', 'Регистрация')
 
-    <form action="{{ url('/signin') }}" method="POST">
-        @csrf
+@section('content')
+    <section class="registration-page">
+        <h1>Регистрация пользователя</h1>
 
-        <label for="name">Имя:</label>
-        <input type="text" id="name" name="name" value="{{ old('name') }}" required>
-        <br><br>
+        <form action="{{ route('signin') }}" method="POST" class="registration-form">
+            @csrf
 
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" value="{{ old('email') }}" required>
-        <br><br>
+            <div class="form-group">
+                <label for="name">Имя</label>
+                <input type="text" id="name" name="name"
+                       value="{{ old('name') }}" required>
+            </div>
 
-        <label for="password">Пароль:</label>
-        <input type="password" id="password" name="password" required>
-        <br><br>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email"
+                       value="{{ old('email') }}" required>
+            </div>
 
-        <button type="submit">Зарегистрироваться</button>
-    </form>
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input type="password" id="password"
+                       name="password" minlength="8" required>
+            </div>
 
+            <button type="submit" class="registration-button">
+                Зарегистрироваться
+            </button>
+        </form>
 
-    @if ($errors->any())
-        <div style="color: red;">
-            <p>Пожалуйста, исправьте ошибки:</p>
-
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-</body>
-</html>
+        @if ($errors->any())
+            <div class="registration-errors">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+    </section>
+@endsection
