@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,11 +11,35 @@
 
 <header>
     <nav>
-        <a href="{{ route('home') }}">Главная</a>
-        <a href="{{ route('articles.index') }}">Статьи</a>
-        <a href="{{ route('signin') }}">Регистрация</a>
-        <a href="{{ route('about') }}">О нас</a>
-        <a href="{{ route('contacts') }}">Контакты</a>
+        <div class="nav-links">
+            <a href="{{ route('home') }}">Главная</a>
+            <a href="{{ route('articles.index') }}">Статьи</a>
+            <a href="{{ route('about') }}">О нас</a>
+            <a href="{{ route('contacts') }}">Контакты</a>
+        </div>
+
+        <div class="nav-auth">
+            @guest
+                <a href="{{ route('signin') }}">Регистрация</a>
+                <a href="{{ route('login') }}">Войти</a>
+            @endguest
+
+            @auth
+                <span class="nav-user">
+                    {{ Auth::user()->name }}
+                </span>
+
+                <form action="{{ route('logout') }}"
+                      method="POST"
+                      class="logout-form">
+                    @csrf
+
+                    <button type="submit" class="logout-button">
+                        Выйти
+                    </button>
+                </form>
+            @endauth
+        </div>
     </nav>
 </header>
 
@@ -25,6 +50,6 @@
 <footer>
     <p>Варенова Анастасия, группа 251-321</p>
 </footer>
-    
+
 </body>
 </html>

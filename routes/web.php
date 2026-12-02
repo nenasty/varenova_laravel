@@ -13,10 +13,33 @@ Route::get('/signin', [AuthController::class, 'create'])->name('signin');
 
 Route::post('/signin', [AuthController::class, 'registration']);
 
-Route::resource('articles', ArticleController::class);
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+
+Route::post('/login', [AuthController::class, 'login']);
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth:sanctum')
+    ->name('logout');
+
+
+Route::get('/articles', [ArticleController::class, 'index'])
+    ->name('articles.index');
+
+Route::resource('articles', ArticleController::class)
+    ->except(['index', 'show'])
+    ->middleware('auth:sanctum');
+
+Route::get('/articles/{article}', [ArticleController::class, 'show'])
+    ->name('articles.show');
+
 
 Route::resource('comments', CommentController::class)
-    ->except(['index', 'create']);
+    ->only(['show']);
+
+Route::resource('comments', CommentController::class)
+    ->only(['store', 'edit', 'update', 'destroy'])
+    ->middleware('auth:sanctum');
+
 
 Route::get('/about', function () {
     return view('about');

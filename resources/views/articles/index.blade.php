@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Статьи')
@@ -6,9 +7,11 @@
     <section class="articles-page">
         <h1>Статьи</h1>
 
-        <a href="{{ route('articles.create') }}" class="article-button">
-            Создать статью
-        </a>
+        @auth
+            <a href="{{ route('articles.create') }}" class="article-button">
+                Создать статью
+            </a>
+        @endauth
 
         <div class="articles-list">
             @foreach ($articles as $article)
@@ -24,19 +27,24 @@
                             Читать
                         </a>
 
-                        <a href="{{ route('articles.edit', ['article' => $article, 'page' => $articles->currentPage()]) }}">
-                            Редактировать
-                        </a>
+                        @auth
+                            <a href="{{ route('articles.edit', [
+                                'article' => $article,
+                                'page' => $articles->currentPage()
+                            ]) }}">
+                                Редактировать
+                            </a>
 
-                        <form action="{{ route('articles.destroy', $article) }}"
-                              method="POST">
-                            @csrf
-                            @method('DELETE')
+                            <form action="{{ route('articles.destroy', $article) }}"
+                                  method="POST">
+                                @csrf
+                                @method('DELETE')
 
-                            <button type="submit" class="delete-button">
-                                Удалить
-                            </button>
-                        </form>
+                                <button type="submit" class="delete-button">
+                                    Удалить
+                                </button>
+                            </form>
+                        @endauth
                     </div>
                 </article>
             @endforeach

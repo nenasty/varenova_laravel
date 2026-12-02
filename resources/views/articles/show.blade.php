@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', $article->title)
@@ -19,56 +20,65 @@
                 <div class="article-card">
                     <p>{{ $comment->content }}</p>
 
-                    <div class="article-actions">
-                        <a href="{{ route('comments.edit', $comment) }}">
-                            Редактировать
-                        </a>
+                    @auth
+                        <div class="article-actions">
+                            <a href="{{ route('comments.edit', $comment) }}">
+                                Редактировать
+                            </a>
 
-                        <form action="{{ route('comments.destroy', $comment) }}"
-                              method="POST">
-                            @csrf
-                            @method('DELETE')
+                            <form action="{{ route('comments.destroy', $comment) }}"
+                                  method="POST">
+                                @csrf
+                                @method('DELETE')
 
-                            <button type="submit" class="delete-button">
-                                Удалить
-                            </button>
-                        </form>
-                    </div>
+                                <button type="submit" class="delete-button">
+                                    Удалить
+                                </button>
+                            </form>
+                        </div>
+                    @endauth
                 </div>
             @empty
                 <p>Пока нет комментариев.</p>
             @endforelse
         </div>
 
-        <h2 class="comments-title">Оставить комментарий</h2>
+        @auth
+            <h2 class="comments-title">Оставить комментарий</h2>
 
-        <form action="{{ route('comments.store') }}"
-              method="POST"
-              class="registration-form"
-              novalidate>
-            @csrf
+            <form action="{{ route('comments.store') }}"
+                  method="POST"
+                  class="registration-form"
+                  novalidate>
+                @csrf
 
-            <input type="hidden" name="article_id"
-                   value="{{ $article->id }}">
+                <input type="hidden" name="article_id"
+                       value="{{ $article->id }}">
 
-            <div class="form-group">
-                <label for="content">Комментарий</label>
-                <textarea id="content" name="content"
-                          rows="5" required>{{ old('content') }}</textarea>
-            </div>
+                <div class="form-group">
+                    <label for="content">Комментарий</label>
+                    <textarea id="content" name="content"
+                              rows="5" required>{{ old('content') }}</textarea>
+                </div>
 
-            <button type="submit" class="registration-button">
-                Отправить комментарий
-            </button>
-        </form>
+                <button type="submit" class="registration-button">
+                    Отправить комментарий
+                </button>
+            </form>
 
-        @if ($errors->any())
-            <div class="registration-errors">
-                @foreach ($errors->all() as $error)
-                    <p>{{ $error }}</p>
-                @endforeach
-            </div>
-        @endif
+            @if ($errors->any())
+                <div class="registration-errors">
+                    @foreach ($errors->all() as $error)
+                        <p>{{ $error }}</p>
+                    @endforeach
+                </div>
+            @endif
+        @else
+            <p class="comments-back">
+                <a href="{{ route('login') }}">Войдите</a>,
+                чтобы оставить комментарий.
+            </p>
+        @endauth
 
         <p class="comments-back">
             <a href="{{ route('articles.index', [

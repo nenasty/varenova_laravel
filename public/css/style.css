@@ -433,3 +433,51 @@ footer {
 .comments-back a:hover {
     text-decoration: underline;
 }
+
+/* Авторизация в меню */
+
+
+/* Авторизация в меню */
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.nav-links,
+.nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    margin-right: 0;
+}
+
+.nav-user {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.logout-form {
+    margin: 0;
+}
+
+.logout-button {
+    padding: 8px 14px;
+    color: #ffffff;
+    background: #1f6f9c;
+    border: 1px solid #a8d8f0;
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: #185a80;
+}
