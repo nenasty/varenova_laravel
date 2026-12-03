@@ -3,7 +3,7 @@
 @section('title', 'Главная')
 
 @section('content')
-    <h1>Новости</h1>
+    <h1>Статьи</h1>
 
     <div class="articles">
         @foreach ($articles as $id => $article)

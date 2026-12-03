@@ -4,21 +4,16 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use App\Models\User;
+use App\Models\Comment;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Auth\Access\Response;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
-
-    /**
-     * Bootstrap any application services.
-     */
 
     public function boot(): void
     {
@@ -27,19 +22,17 @@ class AppServiceProvider extends ServiceProvider
                 return true;
             }
 
+            return null;
+        });
 
-        Gate::define('manage-comments', function (User $user, \App\Models\Comment $comment) {
+        Gate::define('manage-comments', function (User $user, Comment $comment) {
             if ($comment->user_id === $user->id) {
                 return true;
             }
 
-            return \Illuminate\Auth\Access\Response::deny(
+            return Response::deny(
                 'Редактировать и удалять можно только свои комментарии.'
             );
-        });
-
-
-            return null;
         });
     }
 }

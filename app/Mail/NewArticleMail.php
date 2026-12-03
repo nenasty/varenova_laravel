@@ -5,8 +5,6 @@ namespace App\Mail;
 use App\Models\Article;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Content;
-use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
 class NewArticleMail extends Mailable
@@ -17,22 +15,9 @@ class NewArticleMail extends Mailable
     {
     }
 
-    public function envelope(): Envelope
+    public function build()
     {
-        return new Envelope(
-            subject: 'Создана новая статья',
-        );
-    }
-
-    public function content(): Content
-    {
-        return new Content(
-            view: 'emails.new-article',
-        );
-    }
-
-    public function attachments(): array
-    {
-        return [];
+        return $this->subject('Создана новая новость')
+                    ->view('emails.new-article');
     }
 }

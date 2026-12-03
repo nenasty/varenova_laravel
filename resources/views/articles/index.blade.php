@@ -1,17 +1,11 @@
 
 @extends('layouts.app')
 
-@section('title', 'Статьи')
+@section('title', 'Новости')
 
 @section('content')
     <section class="articles-page">
-        <h1>Статьи</h1>
-
-        @can('create', App\Models\Article::class)
-            <a href="{{ route('articles.create') }}" class="article-button">
-                Создать статью
-            </a>
-        @endcan
+        <h1>Новости</h1>
 
         <div class="articles-list">
             @foreach ($articles as $article)

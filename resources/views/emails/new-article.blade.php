@@ -2,15 +2,15 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Новая статья</title>
+    <title>Новая новость</title>
 </head>
 <body style="font-family: Arial, sans-serif; color: #234b69;">
 
     <h1 style="color: #2479a5;">
-        Создана новая статья
+        Создана новая новость
     </h1>
 
-    <p>На сайте была опубликована новая статья.</p>
+    <p>На сайте была опубликована новая новость.</p>
 
     <h2>{{ $article->title }}</h2>
 

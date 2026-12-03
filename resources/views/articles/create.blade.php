@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'Создание статьи')
+@section('title', 'Создание новости')
 
 @section('content')
     <section class="articles-page">
-        <h1>Создание статьи</h1>
+        <h1>Создание новости</h1>
 
         <form action="{{ route('articles.store') }}" method="POST" class="registration-form" novalidate>
             @csrf
@@ -21,7 +21,7 @@
             </div>
 
             <button type="submit" class="registration-button">
-                Создать статью
+                Создать новость
             </button>
         </form>
 

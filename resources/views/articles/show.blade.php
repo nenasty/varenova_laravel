@@ -18,6 +18,7 @@
         <div class="articles-list">
             @forelse ($article->comments as $comment)
                 <div class="article-card">
+                    <p><strong>Автор:</strong> {{ $comment->user?->name ?? 'Неизвестный пользователь' }}</p>
                     <p>{{ $comment->content }}</p>
 
 
@@ -87,7 +88,7 @@
             <a href="{{ route('articles.index', [
                 'page' => request('page', 1)
             ]) }}">
-                ← Вернуться к статьям
+                ← Вернуться к новостям
             </a>
         </p>
     </section>

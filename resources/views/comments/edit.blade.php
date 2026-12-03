@@ -35,7 +35,7 @@
 
         <p class="comments-back">
             <a href="{{ route('articles.show', $comment->article_id) }}">
-                ← Вернуться к статье
+                ← Вернуться к новости
             </a>
         </p>
     </section>

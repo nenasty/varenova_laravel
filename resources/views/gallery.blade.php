@@ -3,7 +3,7 @@
 @section('title', $article['name'])
 
 @section('content')
-    <a class="back-link" href="{{ route('home') }}">← Назад к новостям</a>
+    <a class="back-link" href="{{ route('home') }}">← Назад к статьям</a>
 
     <h1>{{ $article['name'] }}</h1>
     <span class="article-date">{{ $article['date'] }}</span>

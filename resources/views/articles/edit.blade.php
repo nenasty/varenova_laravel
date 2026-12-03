@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'Редактирование статьи')
+@section('title', 'Редактирование новости')
 
 @section('content')
     <section class="articles-page">
-        <h1>Редактирование статьи</h1>
+        <h1>Редактирование новости</h1>
 
         <form action="{{ route('articles.update', $article) }}" method="POST" class="registration-form" novalidate>
             @csrf
