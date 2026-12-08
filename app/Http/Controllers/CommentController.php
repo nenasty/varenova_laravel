@@ -13,15 +13,17 @@ class CommentController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'article_id' => 'required|exists:articles,id',
+            'article_id' => 'required|exists:articles,id', //указаннная новость должна сущ
             'content' => 'required|string',
         ]);
 
-        $data['user_id'] = $request->user()->id;
+        $data['user_id'] = $request->user()->id; //айдишка тек пользователя к комму
 
-        $comment = Comment::create($data);
+        $comment = Comment::create($data);//Сохраняет комментарий вместе с ID его автора в базе данных
 
-        return redirect()->route('articles.show', $comment->article_id);
+        return redirect()
+            ->route('articles.show', $comment->article_id)
+            ->with('success', 'Ваш комментарий отправлен и ожидает модерации.');
     }
 
 
@@ -35,9 +37,9 @@ class CommentController extends Controller
 
     public function edit(Comment $comment)
     {
-        Gate::authorize('manage-comments', $comment);
+        Gate::authorize('manage-comments', $comment);//Проверяет, имеет ли пользователь право открыть форму редактирования комментария
 
-        return view('comments.edit', compact('comment'));
+        return view('comments.edit', compact('comment'));//есть текст для редакт
     }
 
     public function update(Request $request, Comment $comment)
@@ -57,7 +59,7 @@ class CommentController extends Controller
     {
         Gate::authorize('manage-comments', $comment);
 
-        $articleId = $comment->article_id;
+        $articleId = $comment->article_id;//сохраняем айди новости чтоб вернуться
 
         $comment->delete();
 

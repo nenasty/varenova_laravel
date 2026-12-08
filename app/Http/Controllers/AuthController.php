@@ -47,15 +47,15 @@ class AuthController extends Controller
             'password' => 'required|string',
         ]);
 
-        if (!Auth::attempt($data)) {
+        if (!Auth::attempt($data)) { //проверяет учётные данные пользователя(сравн с бд)
             throw ValidationException::withMessages([
                 'email' => 'Неверный email или пароль.',
             ]);
         }
 
-        $request->session()->regenerate();
+        $request->session()->regenerate();//cоздаёт новый идентификатор сессии после успешного входа
 
-        $request->user()->createToken('auth_token');
+        $request->user()->createToken('auth_token');//создаёт токен Sanctum для пользователя
 
         return redirect()->route('home');
     }
@@ -64,13 +64,13 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
-        $request->user()->tokens()->delete();
+        $request->user()->tokens()->delete();//удаляем все токены этого пользователя
 
-        Auth::guard('web')->logout();
+        Auth::guard('web')->logout();//выходим
 
-        $request->session()->invalidate();
+        $request->session()->invalidate();//аннулирует старую сессию и очищает её данные
 
-        $request->session()->regenerateToken();
+        $request->session()->regenerateToken();//меняем новый csrf токен
 
         return redirect()->route('home');
     }

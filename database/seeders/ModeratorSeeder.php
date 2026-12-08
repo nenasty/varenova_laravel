@@ -1,5 +1,5 @@
 <?php
-
+//создать пользователя и назгначить роль модера
 namespace Database\Seeders;
 
 use App\Models\Role;
@@ -10,17 +10,17 @@ class ModeratorSeeder extends Seeder
 {
     public function run(): void
     {
-        $role = Role::where('name', 'moderator')->firstOrFail();
-
+        $role = Role::where('name', 'moderator')->firstOrFail();//ищем в таблице roles роль с названием moderator
+//получаем найденную роль иначе ошибка
         $user = User::firstOrCreate(
-            ['email' => 'moderator@example.com'],
+            ['email' => 'moderator@example.com'],//ищем с таким имаил
             [
-                'name' => 'Moderator',
+                'name' => 'Moderator', //если нету то создай
                 'password' => 'Moderator123!',
             ]
         );
 
-        $user->role()->associate($role);
+        $user->role()->associate($role);//присваиваем роль пользователю
         $user->save();
     }
 }

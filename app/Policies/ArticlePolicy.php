@@ -1,5 +1,5 @@
 <?php
-
+//клаасс определяет какие действия польз может выполнять с новостями
 namespace App\Policies;
 
 use App\Models\Article;

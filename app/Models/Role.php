@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Role extends Model
 {
-    protected $fillable = ['name'];
+    protected $fillable = ['name']; //Разрешает массово заполнять поле name — название роли
 
     public function users(): HasMany
     {

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -20,6 +19,12 @@
             @can('create', App\Models\Article::class)
                 <a href="{{ route('articles.create') }}" class="nav-create">
                     + Создать новость
+                </a>
+            @endcan
+
+            @can('moderate-comments')
+                <a href="{{ route('comments.moderation') }}">
+                    Модерация комментариев
                 </a>
             @endcan
         </div>

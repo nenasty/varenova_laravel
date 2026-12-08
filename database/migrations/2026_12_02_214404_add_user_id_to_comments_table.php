@@ -10,12 +10,12 @@ return new class extends Migration
     {
         Schema::table('comments', function (Blueprint $table) {
             $table->foreignId('user_id')
-                ->nullable()
-                ->constrained('users')
-                ->nullOnDelete();
+                ->nullable() //разрешаем оставлять поле пустым
+                ->constrained('users')//связь комм с табл пользователей
+                ->nullOnDelete();//комм сохр пользоват удален
         });
     }
-
+//при откате миграции таблица comments возвращается к прежней структуре
     public function down(): void
     {
         Schema::table('comments', function (Blueprint $table) {

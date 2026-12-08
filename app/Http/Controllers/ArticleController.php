@@ -13,9 +13,9 @@ class ArticleController extends Controller
 {
     public function index()
     {
-        $articles = Article::paginate(5);
+        $articles = Article::paginate(5); #$articles = Article::all();
 
-        return view('articles.index', compact('articles'));
+        return view('articles.index', compact('articles'));#передаем в blade
     }
 
     public function create()
@@ -25,7 +25,7 @@ class ArticleController extends Controller
         return view('articles.create');
     }
 
-    public function store(Request $request)
+    public function store(Request $request)////браузер отправляет на сервер заголовок и содержание
     {
         Gate::authorize('create', Article::class);
 
@@ -49,7 +49,12 @@ class ArticleController extends Controller
 
     public function show(Article $article)
     {
-        $article->load('comments');
+        $article->load([
+            'comments' => function ($query) {
+                $query->where('is_approved', true);
+            },
+            'comments.user'
+        ]);
 
         return view('articles.show', compact('article'));
     }

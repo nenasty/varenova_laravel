@@ -5,7 +5,7 @@
 @section('content')
     <section class="articles-page">
         <h1>Редактирование новости</h1>
-
+        {{--указывает, какую новость нужно обновить--}}
         <form action="{{ route('articles.update', $article) }}" method="POST" class="registration-form" novalidate>
             @csrf
             @method('PUT')

@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -11,9 +10,9 @@ return new class extends Migration
     {
         Schema::create('comments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('article_id')
-                  ->constrained()
-                  ->cascadeOnDelete();
+            $table->foreignId('article_id') //создается поле с айди новости
+                  ->constrained() //создается внешний ключ(связь комм с новостью)
+                  ->cascadeOnDelete();//автомат удаляет все коммы новости
             $table->text('content');
             $table->timestamps();
         });

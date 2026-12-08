@@ -498,3 +498,18 @@ nav a.nav-create:hover {
     background: #ffffff;
     border: none;
 }
+
+/* Уведомление об отправке комментария на модерацию */
+.registration-success {
+    margin-top: 20px;
+    padding: 16px 20px;
+
+    background-color: #eaf6f8;
+    border: 1px solid #b8dfe7;
+    border-left: 4px solid #287fa0;
+    border-radius: 8px;
+
+    color: #245e75;
+    font-size: 16px;
+    line-height: 1.5;
+}

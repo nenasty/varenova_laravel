@@ -15,6 +15,9 @@ use Illuminate\Notifications\Notifiable;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
+
+
+//HasApiTokens — позволяет создавать токены Sanctum через createToken().
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -37,7 +40,7 @@ class User extends Authenticatable
      * @return array<string, string>
      */
 
-    protected function casts(): array
+    protected function casts(): array //Хеширование пароля
     {
         return [
             'email_verified_at' => 'datetime',

@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', $article->title)
@@ -69,6 +68,12 @@
                     Отправить комментарий
                 </button>
             </form>
+
+            @if (session('success'))
+                <div class="registration-success">
+                    {{ session('success') }}
+                </div>
+            @endif
 
             @if ($errors->any())
                 <div class="registration-errors">
