@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', config('app.name'))</title>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    @vite(['resources/js/app.js'])
 </head>
 <body>
 
@@ -53,6 +54,8 @@
         </div>
     </nav>
 </header>
+
+<div id="app"></div>
 
 <main>
     @yield('content')
