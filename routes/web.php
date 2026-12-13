@@ -32,6 +32,7 @@ Route::get('/articles', [ArticleController::class, 'index'])
     ->name('articles.index');
 
 Route::get('/articles/{article}', [ArticleController::class, 'show'])
+    ->middleware('track.article.view')
     ->name('articles.show');
 
 
