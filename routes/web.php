@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\CommentModerationController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ArticleController;
@@ -67,3 +68,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/comments/{comment}/reject', [CommentModerationController::class, 'reject'])
         ->name('comments.reject');
 });
+
+// ЛР12 — открытие уведомления
+    Route::get('/notifications/{notification}', [NotificationController::class, 'show'])
+        ->middleware('auth:sanctum')
+        ->name('notifications.show');

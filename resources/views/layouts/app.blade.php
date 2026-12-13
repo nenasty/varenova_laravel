@@ -37,6 +37,41 @@
             @endguest
 
             @auth
+                @if (Auth::user()->role?->name === 'reader')
+                    @php
+                        $unreadNotifications = Auth::user()
+                            ->unreadNotifications()
+                            ->latest()
+                            ->get();
+                    @endphp
+
+                    <details class="notifications-dropdown">
+                        <summary class="notifications-toggle">
+                            Уведомления
+                            <span class="notifications-count">
+                                {{ $unreadNotifications->count() }}
+                            </span>
+                        </summary>
+
+                        <div class="notifications-menu">
+                            <h3>Новые статьи</h3>
+
+                            @forelse ($unreadNotifications as $notification)
+                                <a
+                                    href="{{ route('notifications.show', $notification->id) }}"
+                                    class="notifications-link"
+                                >
+                                    {{ $notification->data['title'] ?? 'Новая статья' }}
+                                </a>
+                            @empty
+                                <p class="notifications-empty">
+                                    Непрочитанных уведомлений нет.
+                                </p>
+                            @endforelse
+                        </div>
+                    </details>
+                @endif
+
                 <span class="nav-user">
                     {{ Auth::user()->name }}
                 </span>
@@ -55,6 +90,7 @@
     </nav>
 </header>
 
+<!-- ЛР11 — всплывающие уведомления через Vue -->
 <div id="app"></div>
 
 <main>

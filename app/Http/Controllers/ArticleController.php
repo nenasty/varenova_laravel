@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
+use App\Notifications\NewArticleNotification;
+use Illuminate\Support\Facades\Notification;
 use App\Events\ArticleCreated;
 use App\Jobs\VeryLongJob;
 use App\Models\Article;
@@ -24,7 +27,7 @@ class ArticleController extends Controller
         return view('articles.create');
     }
 
-    public function store(Request $request)////браузер отправляет на сервер заголовок и содержание
+    public function store(Request $request)
     {
         Gate::authorize('create', Article::class);
 
@@ -35,9 +38,21 @@ class ArticleController extends Controller
 
         $article = Article::create($data);
 
+        // ЛР10
         VeryLongJob::dispatch($article);
 
+        // ЛР11
         ArticleCreated::dispatch($article);
+
+        // ЛР12
+        $readers = User::whereHas('role', function ($query) {
+            $query->where('name', 'reader');
+        })->get();
+
+        Notification::send(
+            $readers,
+            new NewArticleNotification($article)
+        );
 
         return redirect()->route('articles.index');
     }
